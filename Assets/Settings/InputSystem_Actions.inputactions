@@ -29,17 +29,6 @@
             ],
             "bindings": [
                 {
-                    "name": "",
-                    "id": "45683471-cb13-437e-a480-e87410829fb7",
-                    "path": "",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
                     "name": "2D Vector",
                     "id": "8635d797-8790-470f-bccd-e2de9418a83d",
                     "path": "2DVector",
