@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3253291083306375841}
   - component: {fileID: 5013262749876818833}
   - component: {fileID: 5065549274039690265}
+  - component: {fileID: 4849954088147637474}
   m_Layer: 10
   m_Name: Image_0
   m_TagString: Enemy
@@ -202,6 +203,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 30
+  bookPrefab: {fileID: 7577213517287478280, guid: eecabccb0f3ac17438d320e80ff676a8, type: 3}
+--- !u!114 &4849954088147637474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3954988223752804070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e13dd223f231c81439310abf83474240, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomSprite
+  sprites:
+  - {fileID: 5218823490559287709, guid: a1a46d42fcf14a640a507308f74e54f6, type: 3}
+  - {fileID: 6326244708280766695, guid: daa699a5862b74146a97618f982bf00f, type: 3}
+  - {fileID: 1055116715475590866, guid: 457fd60f04c69274bb2084d878f76710, type: 3}
 --- !u!1 &4310040435825653935
 GameObject:
   m_ObjectHideFlags: 0
@@ -227,7 +245,7 @@ Transform:
   m_GameObject: {fileID: 4310040435825653935}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.074518, y: -0.50180453, z: 0}
+  m_LocalPosition: {x: 4.3156643, y: -6.0407295, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
