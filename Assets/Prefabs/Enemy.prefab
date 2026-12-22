@@ -133,7 +133,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 3.02, y: 4.14}
+  m_Size: {x: 2, y: 3}
   m_Direction: 0
 --- !u!50 &3481589881854773719
 Rigidbody2D:
@@ -202,7 +202,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acdd8828f2b59f84cb4f892a0746201c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 30
+  maxHealth: 60
   bookPrefab: {fileID: 7577213517287478280, guid: eecabccb0f3ac17438d320e80ff676a8, type: 3}
 --- !u!114 &4849954088147637474
 MonoBehaviour:

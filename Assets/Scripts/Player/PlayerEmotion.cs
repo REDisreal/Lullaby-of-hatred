@@ -1,24 +1,46 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PlayerEmotion : MonoBehaviour
 {
-    [SerializeField] private float maxEmotion = 100f;
+    [SerializeField] private float levelScale = 4f;
 
+    [SerializeField] private float exponent = 2.1f;
+
+    [SerializeField] private UnityEvent onLevelUp;
+
+    private int level = 1;
     private float currentEmotion;
+    private float emotionToNextLevel;
+
+    public int Level => level;
     public float CurrentEmotion => currentEmotion;
-    public float MaxEmotion => maxEmotion;
+    public float EmotionToNextLevel => emotionToNextLevel;
+
+    private void Awake()
+    {
+        emotionToNextLevel = CalculateXpToNextLevel(level);
+    }
 
     public void AddEmotion(float amount)
     {
-        currentEmotion = Mathf.Min(currentEmotion + amount, maxEmotion);
-        if (currentEmotion == maxEmotion)
+        currentEmotion += amount;
+
+        while (currentEmotion >= emotionToNextLevel)
         {
-            LevelUp();
-            currentEmotion = 0f;
+            currentEmotion -= emotionToNextLevel;
+            level++;
+            emotionToNextLevel = CalculateXpToNextLevel(level);
+
+            onLevelUp.Invoke();
         }
     }
-    public void LevelUp()
+
+    private float CalculateXpToNextLevel(int currentLevel)
     {
-        Debug.Log("Lên cấp");
+        float upper = Mathf.Round(Mathf.Pow(levelScale * (currentLevel + 1), exponent));
+        float lower = Mathf.Round(Mathf.Pow(levelScale * currentLevel, exponent));
+
+        return Mathf.Max(upper - lower, 1f);
     }
 }

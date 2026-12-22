@@ -19,6 +19,8 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private GameObject hitboxVisual;
     [SerializeField] private bool logStateChanges = true;
     [SerializeField] private State currentState = State.Waiting;
+    [SerializeField, Range(0f, 1f)] private float critChance = 0.1f;
+    [SerializeField] private float critMultiplier = 1.2f;
     
 
     private Camera cam;
@@ -106,7 +108,7 @@ public class PlayerAttack : MonoBehaviour
             EnemyHealth enemy = hit.GetComponent<EnemyHealth>();
             if (enemy == null) continue;
             if (!hitEnemies.Add(enemy)) continue;
-            enemy.TakeDamage(damage);
+            enemy.TakeDamage(RollDamage());
         }
     }
     private Vector2 GetHitboxCenter()
@@ -119,7 +121,7 @@ public class PlayerAttack : MonoBehaviour
         return Mathf.Atan2(attackDirection.y, attackDirection.x) * Mathf.Rad2Deg - 90f;
     }
     private void UpdateAimDirection()
-{
+    {
     Gamepad gamepad = Gamepad.current;
     if (gamepad != null)
     {
@@ -149,7 +151,28 @@ public class PlayerAttack : MonoBehaviour
     {
         aimDirection = direction.normalized;
     }
-}
+    }
+    private float RollDamage()
+    {
+        if (Random.value >= critChance) return damage;
+
+        float critDamage = damage * critMultiplier;
+        Debug.Log("Chí mạng! " + critDamage + " sát thương");
+        return critDamage;
+    }
+    public void AddDamage(float amount)
+    {
+    damage += amount;
+    }
+    public void ReduceAttackInterval(float percent)
+    {
+        attackInterval = Mathf.Max(attackInterval * (1f - percent), 0.2f);
+    }
+    public void GrowHitbox(float percent)
+    {
+    hitboxWidth *= 1f + percent;
+    hitboxLength *= 1f + percent;
+    }
     private void SetVisual(bool visible)
     {
         if (hitboxVisual != null)

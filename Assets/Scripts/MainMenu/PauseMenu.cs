@@ -19,6 +19,8 @@ public class PauseMenu : MonoBehaviour
     {
         if (playerHealth == null) return;
 
+        if (UpgradeMenu.IsOpen) return;
+
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return;
 

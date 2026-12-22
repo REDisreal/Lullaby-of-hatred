@@ -36,6 +36,16 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
         return currentHealth - before;
     }
+    public void IncreaseMaxHealth(float amount)
+    {
+        maxHealth += amount;
+        currentHealth += amount;
+    }
+    public void IncreaseRegen(float amount)
+    {
+        regenPerSecond += amount;
+    }
+
     public void Die()
     {
         Debug.Log("Player đã chết");

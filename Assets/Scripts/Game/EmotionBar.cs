@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+
 public class EmotionBar : MonoBehaviour
 {
     [SerializeField] private PlayerEmotion playerEmotion;
@@ -10,6 +11,6 @@ public class EmotionBar : MonoBehaviour
     {
         if (playerEmotion == null) return;
 
-        fillImage.fillAmount = playerEmotion.CurrentEmotion / playerEmotion.MaxEmotion;
+        fillImage.fillAmount = playerEmotion.CurrentEmotion / playerEmotion.EmotionToNextLevel;
     }
 }
