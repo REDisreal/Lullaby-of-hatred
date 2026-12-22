@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7142423776413901290}
   - component: {fileID: 5545563980244209374}
   - component: {fileID: 7297799704061061209}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: CommonBook_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107,6 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BookPickup
   emotionAmount: 10
+  magnetSpeed: 8
 --- !u!58 &7297799704061061209
 CircleCollider2D:
   m_ObjectHideFlags: 0

@@ -9,7 +9,10 @@ public enum UpgradeType
     AttackSpeed,
     HitboxSize,
     MaxHealth,
-    HealthRegen
+    HealthRegen,
+    CollectionRange,
+    CritChance,
+    CritDamage
 }
 
 [System.Serializable]
@@ -34,6 +37,7 @@ public class UpgradeMenu : MonoBehaviour
     [Header("Đối tượng được nâng cấp")]
     [SerializeField] private PlayerAttack playerAttack;
     [SerializeField] private PlayerHealth playerHealth;
+    [SerializeField] private BookMagnet bookMagnet;
 
     public static bool IsOpen { get; private set; }
 
@@ -138,6 +142,15 @@ public class UpgradeMenu : MonoBehaviour
 
             case UpgradeType.HealthRegen:
                 playerHealth.IncreaseRegen(option.amount);
+                break;
+            case UpgradeType.CollectionRange:
+                bookMagnet.IncreaseMagnetRadius(option.amount);
+                break;
+            case UpgradeType.CritChance:
+                playerAttack.IncreaseCritChance(option.amount);
+                break;
+            case UpgradeType.CritDamage:
+                playerAttack.IncreaseCritMultiplier(option.amount);
                 break;
         }
     }

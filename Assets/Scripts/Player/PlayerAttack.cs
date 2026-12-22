@@ -154,11 +154,13 @@ public class PlayerAttack : MonoBehaviour
     }
     private float RollDamage()
     {
-        if (Random.value >= critChance) return damage;
-
-        float critDamage = damage * critMultiplier;
-        Debug.Log("Chí mạng! " + critDamage + " sát thương");
-        return critDamage;
+        if (Random.value < critChance){
+            float critDamage = damage * critMultiplier;
+            Debug.Log("Chí mạng! " + critDamage + " sát thương");
+            return critDamage;
+        }
+        
+        return damage;
     }
     public void AddDamage(float amount)
     {
@@ -170,8 +172,16 @@ public class PlayerAttack : MonoBehaviour
     }
     public void GrowHitbox(float percent)
     {
-    hitboxWidth *= 1f + percent;
-    hitboxLength *= 1f + percent;
+        hitboxWidth *= 1f + percent;
+        hitboxLength *= 1f + percent;
+    }
+    public void IncreaseCritChance(float amount)
+    {
+        critChance = Mathf.Clamp01(critChance + amount);
+    }
+    public void IncreaseCritMultiplier(float amount)
+    {
+        critMultiplier = Mathf.Max(1f, critMultiplier + amount);
     }
     private void SetVisual(bool visible)
     {
