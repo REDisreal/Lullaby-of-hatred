@@ -8,9 +8,6 @@ public class PlayerPassiveSkills : MonoBehaviour
     [SerializeField] private SorrowGhost sorrowGhost;
     [SerializeField] private MaskPassive maskPassive;
 
-    [Header("Glove")]
-    [SerializeField] private float gloveDamagePerLevel = 2f;
-
     [Header("Sorrow")]
     [SerializeField] private float emotionBonusPerLevel = 0.1f;
 
@@ -62,9 +59,6 @@ public class PlayerPassiveSkills : MonoBehaviour
 
         gloveLevel++;
 
-        if (playerAttack != null)
-            playerAttack.AddDamage(gloveDamagePerLevel);
-
         Debug.Log("Glove Level: " + gloveLevel);
     }
 
@@ -89,5 +83,20 @@ public class PlayerPassiveSkills : MonoBehaviour
             maskPassive.SetLevel(maskLevel);
 
         Debug.Log("Mask Level: " + maskLevel);
+    }
+    public void OnEmotionLevelUp()
+    {
+        if (gloveLevel <= 0 || playerAttack == null)
+        return;
+
+        float bonusDamage = gloveLevel;
+
+        playerAttack.AddDamage(bonusDamage);
+
+        Debug.Log(
+            "Glove: +" + bonusDamage +
+            " sát thương. Tổng sát thương: " +
+            playerAttack.CurrentDamage
+        );
     }
 }
