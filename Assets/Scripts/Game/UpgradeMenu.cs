@@ -12,7 +12,11 @@ public enum UpgradeType
     HealthRegen,
     CollectionRange,
     CritChance,
-    CritDamage
+    CritDamage,
+
+    Mask,
+    Glove,
+    Sorrow
 }
 
 [System.Serializable]
@@ -26,19 +30,16 @@ public class UpgradeOption
 
 public class UpgradeMenu : MonoBehaviour
 {
-    [Header("Giao diện")]
     [SerializeField] private GameObject upgradePanel;
     [SerializeField] private Button[] slotButtons;
-
-    [Header("Danh sách nâng cấp")]
-    [Tooltip("Tất cả nâng cấp có thể xuất hiện. Cần ít nhất bằng số nút lựa chọn")]
     [SerializeField] private UpgradeOption[] allOptions;
-
-    [Header("Đối tượng được nâng cấp")]
     [SerializeField] private PlayerAttack playerAttack;
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private BookMagnet bookMagnet;
+    [SerializeField] private Button rerollButton;
+    [SerializeField] private PlayerPassiveSkills passiveSkills;
 
+    private bool hasRerolled;
     public static bool IsOpen { get; private set; }
 
     private UpgradeOption[] currentChoices;
@@ -47,6 +48,7 @@ public class UpgradeMenu : MonoBehaviour
     private void Awake()
     {
         currentChoices = new UpgradeOption[slotButtons.Length];
+        rerollButton.onClick.AddListener(RerollChoices);
     }
 
     private void Start()
@@ -72,35 +74,51 @@ public class UpgradeMenu : MonoBehaviour
 
     private void ShowChoices()
     {
-        List<int> pool = new List<int>();
-        for (int i = 0; i < allOptions.Length; i++)
-        {
-            pool.Add(i);
-        }
+        hasRerolled = false;
+        rerollButton.interactable = true;
 
-        for (int slot = 0; slot < slotButtons.Length; slot++)
-        {
-            if (pool.Count == 0)
-            {
-                slotButtons[slot].gameObject.SetActive(false);
-                continue;
-            }
-
-            int pick = Random.Range(0, pool.Count);
-            UpgradeOption option = allOptions[pool[pick]];
-            pool.RemoveAt(pick);
-
-            currentChoices[slot] = option;
-
-            slotButtons[slot].gameObject.SetActive(true);
-            slotButtons[slot].GetComponentInChildren<TMP_Text>(true).text = option.title + "\n" + option.description;
-        }
+        GenerateChoices();
 
         upgradePanel.SetActive(true);
         IsOpen = true;
         Time.timeScale = 0f;
     }
 
+    private void GenerateChoices()
+    {
+        List<int> pool = new List<int>();
+
+        for (int i = 0; i < allOptions.Length; i++)
+        {
+            if (passiveSkills == null ||
+                passiveSkills.CanUpgrade(allOptions[i].type))
+            {
+                pool.Add(i);
+            }
+        }
+
+        for (int slot = 0; slot < slotButtons.Length; slot++)
+        {
+            currentChoices[slot] = null;
+            if (pool.Count == 0)
+            {
+                slotButtons[slot].gameObject.SetActive(false);
+                continue;
+            }   
+
+            int pick = Random.Range(0, pool.Count);
+
+            UpgradeOption option = allOptions[pool[pick]];
+            pool.RemoveAt(pick);
+
+            currentChoices[slot] = option;
+
+            slotButtons[slot].gameObject.SetActive(true);
+
+            slotButtons[slot]
+            .GetComponentInChildren<TMP_Text>(true).text = option.title + "\n" + option.description;
+        }
+    }
     public void ChooseSlot(int slot)
     {
         if (slot < 0 || slot >= currentChoices.Length || currentChoices[slot] == null) return;
@@ -118,6 +136,17 @@ public class UpgradeMenu : MonoBehaviour
             IsOpen = false;
             Time.timeScale = 1f;
         }
+    }
+    public void RerollChoices()
+    {
+        if (hasRerolled) return;
+        if (!IsOpen) return;
+
+        hasRerolled = true;
+
+        rerollButton.interactable = false;
+
+        GenerateChoices();
     }
 
     private void ApplyUpgrade(UpgradeOption option)
@@ -151,6 +180,15 @@ public class UpgradeMenu : MonoBehaviour
                 break;
             case UpgradeType.CritDamage:
                 playerAttack.IncreaseCritMultiplier(option.amount);
+                break;
+            case UpgradeType.Mask:
+                passiveSkills.UpgradeMask();
+                break;
+            case UpgradeType.Glove:
+                passiveSkills.UpgradeGlove();
+                break;
+            case UpgradeType.Sorrow:
+                passiveSkills.UpgradeSorrow();
                 break;
         }
     }

@@ -202,7 +202,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acdd8828f2b59f84cb4f892a0746201c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 60
+  maxHealth: 30
   bookPrefab: {fileID: 7577213517287478280, guid: eecabccb0f3ac17438d320e80ff676a8, type: 3}
 --- !u!114 &4849954088147637474
 MonoBehaviour:

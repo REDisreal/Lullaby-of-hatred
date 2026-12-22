@@ -29,6 +29,7 @@ public class PlayerAttack : MonoBehaviour
     private float stateTimer;
     private readonly HashSet<EnemyHealth> hitEnemies = new HashSet<EnemyHealth>();
     private bool aimWithMouse = true;
+    public float CurrentDamage => damage;
 
     private void Awake()
     {
@@ -105,10 +106,12 @@ public class PlayerAttack : MonoBehaviour
 
         foreach (Collider2D hit in hits)
         {
-            EnemyHealth enemy = hit.GetComponent<EnemyHealth>();
+            EnemyHealth enemy = hit.GetComponentInParent<EnemyHealth>();
+
             if (enemy == null) continue;
             if (!hitEnemies.Add(enemy)) continue;
-            enemy.TakeDamage(RollDamage());
+
+            enemy.TakePlayerDamage(RollDamage());
         }
     }
     private Vector2 GetHitboxCenter()

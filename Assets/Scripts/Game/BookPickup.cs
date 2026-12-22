@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class BookPickup : MonoBehaviour
@@ -33,7 +34,15 @@ public class BookPickup : MonoBehaviour
 
         if (playerEmotion == null) return;
 
-        playerEmotion.AddEmotion(emotionAmount);
+        PlayerPassiveSkills passives =
+            other.GetComponentInParent<PlayerPassiveSkills>();
+
+        float multiplier = passives != null
+            ? passives.EmotionMultiplier
+            : 1f;
+
+        playerEmotion.AddEmotion(emotionAmount * multiplier);
+
         Destroy(gameObject);
     }
 }

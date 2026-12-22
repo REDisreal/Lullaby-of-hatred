@@ -6,6 +6,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private float maxHealth = 100f;
     [SerializeField] private float regenPerSecond = 1f;
     [SerializeField] private UnityEvent onDeath;
+    [SerializeField] private MaskPassive maskPassive;
 
     private float currentHealth;
     public float CurrentHealth => currentHealth;
@@ -14,6 +15,7 @@ public class PlayerHealth : MonoBehaviour
     private void Awake()
     {
         currentHealth = maxHealth;
+        maskPassive = GetComponent<MaskPassive>();
     }
     private void Update()
     {
@@ -22,14 +24,22 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
+        if (maskPassive != null && maskPassive.TryBlockDamage())
+        {
+            Debug.Log("Mask đã chặn sát thương!");
+            return;
+        }
+
         currentHealth -= amount;
-        Debug.Log("Player nhận " + amount + " sát thương, còn " + Mathf.FloorToInt(currentHealth) + " máu");
+
+        Debug.Log("Player nhận " + amount +
+            " sát thương, còn " + Mathf.FloorToInt(currentHealth) + " máu");
 
         if (currentHealth <= 0f)
         {
             Die();
         }
-    }
+}
     public float Heal(float amount)
     {
         float before = currentHealth;

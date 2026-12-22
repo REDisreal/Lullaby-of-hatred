@@ -7,6 +7,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Sprite idleSprite;
     [SerializeField] private Sprite moveSprite;
 
+    private MaskPassive maskPassive;
     private Rigidbody2D rb;
     private SpriteRenderer SpriteRenderer;
     private InputAction MoveAction;
@@ -21,6 +22,7 @@ public class PlayerMovement : MonoBehaviour
         rb.gravityScale = 0f;
         rb.freezeRotation = true; 
         MoveAction = InputSystem.actions.FindAction("Move");
+        maskPassive = GetComponent<MaskPassive>();
     }
     private void Update()
     {
@@ -39,7 +41,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = MoveInput * MoveSpeed;
+        float speedMultiplier = maskPassive != null
+            ? maskPassive.SpeedMultiplier
+            : 1f;
+            
+        rb.linearVelocity = MoveInput * MoveSpeed * speedMultiplier;
     }
     private void Flip()
     {
