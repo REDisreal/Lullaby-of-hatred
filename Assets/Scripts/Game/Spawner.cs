@@ -2,31 +2,121 @@ using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
-    [SerializeField] private GameObject Prefab;
+    [Header("Enemy")]
+    [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private Transform player;
     [SerializeField] private float spawnInterval = 2f;
     [SerializeField] private float spawnRadius = 12f;
 
-    private float timer;
+    [Header("Difficulty Scaling")]
+    [SerializeField] private float hpMultiplierPerMinute = 1.15f;
+    [SerializeField] private float damageMultiplierPerMinute = 1.08f;
+
+    [Header("Boss")]
+    [SerializeField] private GameObject miniBossPrefab;
+    [SerializeField] private GameObject bossPrefab;
+    [Header("Boss Spawn Time")]
+    [SerializeField] private float miniBossSpawnTime = 30f;
+    [SerializeField] private float bossSpawnTime = 60f;
+
+
+    private float spawnTimer;
+    private float elapsedTime;
+
+    private bool miniBossSpawned;
+    private bool bossSpawned;
 
     private void Update()
     {
         if (player == null) return;
 
-        timer += Time.deltaTime;
+        elapsedTime += Time.deltaTime;
 
-        if (timer >= spawnInterval)
+        spawnTimer += Time.deltaTime;
+
+        if (spawnTimer >= spawnInterval)
         {
-            timer = 0f;
+            spawnTimer = 0f;
             SpawnEnemy();
+        }
+
+        if (!miniBossSpawned && elapsedTime >= miniBossSpawnTime)
+        {
+            miniBossSpawned = true;
+            SpawnBoss(miniBossPrefab);
+        }
+
+        if (!bossSpawned && elapsedTime >= bossSpawnTime)
+        {
+            bossSpawned = true;
+            SpawnBoss(bossPrefab);
         }
     }
 
     private void SpawnEnemy()
     {
+        if (enemyPrefab == null) return;
+
+        Vector3 position = GetSpawnPosition();
+
+        GameObject enemy = Instantiate(
+            enemyPrefab,
+            position,
+            Quaternion.identity
+        );
+
+        int completedMinutes = Mathf.FloorToInt(elapsedTime / 60f);
+
+        float hpMultiplier = Mathf.Pow(
+            hpMultiplierPerMinute,
+            completedMinutes
+        );
+
+        float damageMultiplier = Mathf.Pow(
+            damageMultiplierPerMinute,
+            completedMinutes
+        );
+
+        EnemyHealth health = enemy.GetComponent<EnemyHealth>();
+
+        if (health != null)
+        {
+            health.SetHealthMultiplier(hpMultiplier);
+        }
+
+        EnemyAttack attack = enemy.GetComponent<EnemyAttack>();
+
+        if (attack != null)
+        {
+            attack.SetDamageMultiplier(damageMultiplier);
+        }
+    }
+
+    private void SpawnBoss(GameObject prefab)
+    {
+        if (prefab == null)
+        {
+            Debug.LogWarning("Chưa gán prefab Boss!");
+            return;
+        }
+
+        Instantiate(
+            prefab,
+            GetSpawnPosition(),
+            Quaternion.identity
+        );
+    }
+
+    private Vector3 GetSpawnPosition()
+    {
         float angle = Random.Range(0f, 2f * Mathf.PI);
-        Vector3 offset = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * spawnRadius;
-        Vector3 spawnPosition = player.position + offset;
-        Instantiate(Prefab, spawnPosition, Quaternion.identity);
+
+        Vector3 offset = new Vector3(
+            Mathf.Cos(angle),
+            Mathf.Sin(angle),
+            0f
+        ) * spawnRadius;
+
+        return player.position + offset;
     }
 }

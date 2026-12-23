@@ -7,11 +7,20 @@ public class EnemyAttack : MonoBehaviour
 
     private float nextAttackTime;
 
+    public void SetDamageMultiplier(float multiplier)
+    {
+        damage *= multiplier;
+    }
+
     private void OnCollisionStay2D(Collision2D collision)
     {
         if (Time.time < nextAttackTime) return;
-        PlayerHealth playerHealth = collision.gameObject.GetComponent<PlayerHealth>();
+
+        PlayerHealth playerHealth =
+            collision.gameObject.GetComponentInParent<PlayerHealth>();
+
         if (playerHealth == null) return;
+
         playerHealth.TakeDamage(damage);
         nextAttackTime = Time.time + attackCooldown;
     }

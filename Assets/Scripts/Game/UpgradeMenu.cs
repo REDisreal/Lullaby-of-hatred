@@ -148,6 +148,15 @@ public class UpgradeMenu : MonoBehaviour
 
         GenerateChoices();
     }
+    public void OnGoldBookCollected()
+    {
+        pendingLevelUps++;
+
+        if (!IsOpen)
+        {
+            ShowChoices();
+        }
+    }
 
     private void ApplyUpgrade(UpgradeOption option)
     {

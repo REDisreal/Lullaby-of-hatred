@@ -204,6 +204,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 30
   bookPrefab: {fileID: 7577213517287478280, guid: eecabccb0f3ac17438d320e80ff676a8, type: 3}
+  isMiniBoss: 0
+  isFinalBoss: 0
+  goldBookPrefab: {fileID: 7577213517287478280, guid: e220fa4d3581be64bac16ed6132d0b2b, type: 3}
+  victoryManager: {fileID: 0}
 --- !u!114 &4849954088147637474
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,7 +249,7 @@ Transform:
   m_GameObject: {fileID: 4310040435825653935}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.3156643, y: -6.0407295, z: 0}
+  m_LocalPosition: {x: -16.370535, y: -5.5825443, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

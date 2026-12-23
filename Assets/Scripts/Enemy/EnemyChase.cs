@@ -8,6 +8,7 @@ public class EnemyChase : MonoBehaviour
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
     private Transform player;
+    private bool movementPaused;
 
     private void Awake()
     {
@@ -24,6 +25,11 @@ public class EnemyChase : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (movementPaused)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
         if (player == null)
         {
             rb.linearVelocity = Vector2.zero;
@@ -40,5 +46,12 @@ public class EnemyChase : MonoBehaviour
         if (Mathf.Abs(direction.x) < 0.01f) return;
         bool playerIsOnRight = direction.x > 0f;
         spriteRenderer.flipX = playerIsOnRight != spriteFacesRight;
+    }
+    public void SetMovementPaused(bool paused)
+    {
+        movementPaused = paused;
+
+        if (paused && rb != null)
+            rb.linearVelocity = Vector2.zero;
     }
 }

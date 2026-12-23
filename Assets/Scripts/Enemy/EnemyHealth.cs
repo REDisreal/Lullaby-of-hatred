@@ -1,22 +1,30 @@
-
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 30f;
     [SerializeField] private GameObject bookPrefab;
+    [Header("Death Rewards")]
+    [SerializeField] private bool isMiniBoss;
+    [SerializeField] private bool isFinalBoss;
+    [SerializeField] private GameObject goldBookPrefab;
+    [SerializeField] private VictoryManager victoryManager;
 
     private float currentHealth;
-
     private float sorrowMarkTimer;
     private float playerDamageMultiplier = 1f;
-
     private bool isDead;
 
     public bool IsDead => isDead;
 
     private void Awake()
     {
+        currentHealth = maxHealth;
+    }
+
+    public void SetHealthMultiplier(float multiplier)
+    {
+        maxHealth *= multiplier;
         currentHealth = maxHealth;
     }
 
@@ -62,8 +70,19 @@ public class EnemyHealth : MonoBehaviour
         if (isDead) return;
 
         isDead = true;
-
-        if (bookPrefab != null)
+        if (isMiniBoss && goldBookPrefab != null)
+        {
+            Instantiate(
+                goldBookPrefab,
+                transform.position,
+                Quaternion.identity
+            );
+        }
+        if (isFinalBoss && victoryManager != null)
+        {
+            victoryManager.WinGame();
+        }
+        if (!isMiniBoss && !isFinalBoss && bookPrefab != null)
         {
             Instantiate(
                 bookPrefab,
