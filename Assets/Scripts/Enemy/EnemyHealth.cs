@@ -20,6 +20,10 @@ public class EnemyHealth : MonoBehaviour
     private void Awake()
     {
         currentHealth = maxHealth;
+        if (victoryManager == null)
+        {
+            victoryManager = FindAnyObjectByType<VictoryManager>();
+        }
     }
 
     public void SetHealthMultiplier(float multiplier)

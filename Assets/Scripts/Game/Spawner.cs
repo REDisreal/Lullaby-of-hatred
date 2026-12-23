@@ -1,13 +1,15 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Spawner : MonoBehaviour
 {
     [Header("Enemy")]
+    [FormerlySerializedAs("Prefab")]
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private Transform player;
     [SerializeField] private float spawnInterval = 2f;
     [SerializeField] private float spawnRadius = 12f;
-
+    
     [Header("Difficulty Scaling")]
     [SerializeField] private float hpMultiplierPerMinute = 1.15f;
     [SerializeField] private float damageMultiplierPerMinute = 1.08f;

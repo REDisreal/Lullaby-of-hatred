@@ -18,6 +18,13 @@ public class BookPickup : MonoBehaviour
     private Transform magnetTarget;
     private bool collected;
 
+    private void Awake()
+    {
+        if (upgradeMenu == null)
+        {
+            upgradeMenu = FindAnyObjectByType<UpgradeMenu>();
+        }
+    }
     public void SetMagnetTarget(Transform target)
     {
         magnetTarget = target;
