@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BossChargeAOE : MonoBehaviour
@@ -85,18 +86,22 @@ public class BossChargeAOE : MonoBehaviour
             attackRadius
         );
 
+        // One explosion should damage each PlayerHealth only once,
+        // even if the player has multiple colliders.
+        HashSet<PlayerHealth> hitPlayers = new HashSet<PlayerHealth>();
+
         foreach (Collider2D hit in hits)
         {
             PlayerHealth playerHealth =
                 hit.GetComponentInParent<PlayerHealth>();
 
-            if (playerHealth != null)
-            {
-                playerHealth.TakeDamage(damage);
-            }
+            if (playerHealth == null) continue;
+            if (!hitPlayers.Add(playerHealth)) continue;
+
+            playerHealth.TakeDamage(damage);
         }
 
-        Debug.Log("Boss gây sát thương diện rộng!");
+        Debug.Log($"Boss gây sát thương AOE lên {hitPlayers.Count} người chơi.");
     }
 
     private void OnDrawGizmosSelected()
