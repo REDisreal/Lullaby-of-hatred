@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -33,13 +32,11 @@ public class SorrowGhost : MonoBehaviour
     private PlayerAttack playerAttack;
 
     private GhostState currentState = GhostState.Orbit;
-
     private EnemyHealth target;
 
     private int level;
     private float orbitAngle;
     private float attackTimer;
-
     private float damageMultiplier = 1f;
 
     private void Awake()
@@ -148,7 +145,6 @@ public class SorrowGhost : MonoBehaviour
             return;
 
         target = enemies[Random.Range(0, enemies.Count)];
-
         currentState = GhostState.Attack;
     }
 
@@ -182,12 +178,14 @@ public class SorrowGhost : MonoBehaviour
     {
         if (target != null && !target.IsDead)
         {
-            float damage = playerAttack.CurrentDamage
+            float damage = (playerAttack != null ? playerAttack.CurrentDamage : 0f)
                            * damageMultiplier;
 
-            target.TakeDamage(damage);
+            // Ghost damage is treated as player-controlled damage,
+            // so it receives the Sorrow Mark bonus consistently.
+            target.TakePlayerDamage(damage);
 
-            // Lv.3: Đặt dấu ấn lên mục tiêu
+            // Lv.3: apply the mark after the hit.
             if (level >= 3 && !target.IsDead)
             {
                 target.ApplySorrowMark(
@@ -212,10 +210,7 @@ public class SorrowGhost : MonoBehaviour
             attackSpeed * Time.deltaTime
         );
 
-        if (Vector2.Distance(
-            ghostVisual.position,
-            orbitPosition
-        ) <= 0.15f)
+        if (Vector2.Distance(ghostVisual.position, orbitPosition) <= 0.15f)
         {
             currentState = GhostState.Orbit;
         }
@@ -224,10 +219,6 @@ public class SorrowGhost : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.magenta;
-
-        Gizmos.DrawWireSphere(
-            transform.position,
-            detectionRadius
-        );
+        Gizmos.DrawWireSphere(transform.position, detectionRadius);
     }
 }
