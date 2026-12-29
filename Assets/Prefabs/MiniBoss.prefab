@@ -207,6 +207,8 @@ MonoBehaviour:
   isFinalBoss: 0
   goldBookPrefab: {fileID: 7577213517287478280, guid: e220fa4d3581be64bac16ed6132d0b2b, type: 3}
   victoryManager: {fileID: 0}
+  sorrowMarkEffectPrefab: {fileID: 1970369464362299475, guid: fa4391d5476ba9045acfa70265c1f22c, type: 3}
+  markEffectOffset: {x: 0, y: 0.8, z: 0}
 --- !u!1 &4310040435825653935
 GameObject:
   m_ObjectHideFlags: 0

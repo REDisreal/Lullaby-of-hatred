@@ -20,7 +20,8 @@ public class EnemyAttack : MonoBehaviour
             collision.gameObject.GetComponentInParent<PlayerHealth>();
 
         if (playerHealth == null) return;
-
+        
+        Debug.Log($"Quái gây {damage} damage");
         playerHealth.TakeDamage(damage);
         nextAttackTime = Time.time + attackCooldown;
     }

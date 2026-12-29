@@ -9,10 +9,10 @@ public class Spawner : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private float spawnInterval = 2f;
     [SerializeField] private float spawnRadius = 12f;
-    
+
     [Header("Difficulty Scaling")]
-    [SerializeField] private float hpMultiplierPerMinute = 1.15f;
-    [SerializeField] private float damageMultiplierPerMinute = 1.08f;
+    [SerializeField] private float hpMultiplierPerMinute = 2f;
+    [SerializeField] private float damageMultiplierPerMinute = 2f;
 
     [Header("Boss")]
     [SerializeField] private GameObject miniBossPrefab;
@@ -78,15 +78,18 @@ public class Spawner : MonoBehaviour
             damageMultiplierPerMinute,
             completedMinutes
         );
+        Debug.Log($"Thời gian: {elapsedTime:F1}s | " +
+            $"Số phút: {completedMinutes} | " +
+            $"Hệ số damage: {damageMultiplier} | " + $"Hệ số HP: {hpMultiplier}");
 
-        EnemyHealth health = enemy.GetComponent<EnemyHealth>();
+        EnemyHealth health = enemy.GetComponentInChildren<EnemyHealth>();
 
         if (health != null)
         {
             health.SetHealthMultiplier(hpMultiplier);
         }
 
-        EnemyAttack attack = enemy.GetComponent<EnemyAttack>();
+        EnemyAttack attack = enemy.GetComponentInChildren<EnemyAttack>();
 
         if (attack != null)
         {

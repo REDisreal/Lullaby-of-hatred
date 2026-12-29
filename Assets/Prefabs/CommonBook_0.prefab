@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BookPickup
   isGoldBook: 0
-  emotionAmount: 10
+  emotionAmount: 100
   magnetSpeed: 8
   upgradeMenu: {fileID: 0}
 --- !u!58 &7297799704061061209

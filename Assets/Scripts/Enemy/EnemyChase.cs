@@ -17,9 +17,13 @@ public class EnemyChase : MonoBehaviour
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-        if (playerObject != null)
+        if (player == null)
         {
-            player = playerObject.transform;
+            PlayerMovement playerMovement =
+                FindAnyObjectByType<PlayerMovement>();
+
+            if (playerMovement != null)
+                player = playerMovement.transform;
         }
     }
 
