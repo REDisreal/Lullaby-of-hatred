@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
@@ -55,9 +54,10 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
+    // Generic damage (environmental or damage that should not benefit from Sorrow Mark).
     public void TakeDamage(float amount)
     {
-        if (isDead) return;
+        if (isDead || amount <= 0f) return;
 
         currentHealth -= amount;
 
@@ -65,8 +65,12 @@ public class EnemyHealth : MonoBehaviour
             Die();
     }
 
+    // All damage dealt by the player and player-controlled abilities
+    // should use this entry point so Sorrow Mark applies consistently.
     public void TakePlayerDamage(float amount)
     {
+        if (isDead || amount <= 0f) return;
+
         TakeDamage(amount * playerDamageMultiplier);
     }
 
@@ -75,7 +79,7 @@ public class EnemyHealth : MonoBehaviour
         if (isDead) return;
 
         sorrowMarkTimer = duration;
-        playerDamageMultiplier = 1f + bonus;
+        playerDamageMultiplier = 1f + Mathf.Max(0f, bonus);
 
         if (activeMarkEffect == null && sorrowMarkEffectPrefab != null)
         {
